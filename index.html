@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Depot Safety Audit | Logistics Toolbox</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      /* Brand palette based on your screenshots */
+      --navy:#10122F;
+      --blue:#40A9E0;
+      --bg:#F1F6F7;
+      --muted:#809AB1;
+      --white:#FFFFFF;
+    }
+
+    body { font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+    h1,h2,h3 { font-family: "Space Grotesk", Inter, system-ui, sans-serif; }
+
+    /* Premium laser CTA button */
+    .laser-btn{
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .55rem;
+      padding: .95rem 1.15rem;
+      border-radius: 14px;
+      color: white;
+      background: linear-gradient(180deg, rgba(64,169,224,1), rgba(44,140,205,1));
+      box-shadow: 0 10px 30px rgba(64,169,224,.25);
+      font-weight: 700;
+      letter-spacing: .2px;
+      transform: translateZ(0);
+      overflow: hidden;
+      isolation: isolate;
+      transition: filter .2s ease, box-shadow .2s ease, transform .12s ease;
+      white-space: nowrap;
+    }
+
+    /* Outer moving “laser” ring */
+    .laser-btn::before{
+      content: "";
+      position: absolute;
+      inset: -2px;
+      border-radius: 16px;
+      background: conic-gradient(
+        from 0deg,
+        rgba(64,169,224,0),
+        rgba(64,169,224,.95),
+        rgba(255,255,255,.75),
+        rgba(64,169,224,.95),
+        rgba(64,169,224,0)
+      );
+      animation: spin 2.1s linear infinite;
+      filter: blur(.2px);
+      z-index: -2;
+    }
+
+    /* Mask so it looks like a moving border */
+    .laser-btn::after{
+      content: "";
+      position: absolute;
+      inset: 2px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, rgba(64,169,224,1), rgba(44,140,205,1));
+      z-index: -1;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .laser-btn:hover{
+      filter: brightness(1.03);
+      box-shadow: 0 14px 40px rgba(64,169,224,.33);
+    }
+    .laser-btn:active{ transform: translateY(1px); }
+
+    /* Hero background glow (subtle) */
+    .soft-glow{
+      background:
+        radial-gradient(900px 280px at 20% 10%, rgba(64,169,224,.20), rgba(64,169,224,0) 60%),
+        radial-gradient(800px 240px at 80% 20%, rgba(16,18,47,.12), rgba(16,18,47,0) 60%);
+    }
+
+    /* Screenshot polish */
+    .mockup-shadow{
+      box-shadow:
+        0 20px 50px rgba(16,18,47,.16),
+        0 6px 18px rgba(16,18,47,.10);
+    }
+  </style>
+</head>
+
+<body class="bg-[var(--bg)] text-[var(--navy)] antialiased">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-50 border-b border-black/5 bg-white/85 backdrop-blur">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
+      <a href="#" class="flex items-center gap-3">
+        <img src="assets/logistics-toolbox-logo.png" alt="Logistics Toolbox" class="h-9 w-auto" />
+        <span class="hidden text-sm font-semibold tracking-wide md:inline">Depot Safety Audit</span>
+      </a>
+
+      <nav class="hidden items-center gap-6 text-sm text-[color:var(--navy)]/70 md:flex">
+        <a href="#product" class="hover:text-[var(--navy)]">Product</a>
+        <a href="#coverage" class="hover:text-[var(--navy)]">What it covers</a>
+        <a href="#preview" class="hover:text-[var(--navy)]">Preview</a>
+        <a href="#faq" class="hover:text-[var(--navy)]">FAQ</a>
+      </nav>
+
+      <a href="https://www.logisticstoolbox.com.au/" class="laser-btn">
+        Start Your First Audit
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M5 12h12m0 0-5-5m5 5-5 5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="soft-glow">
+    <div class="mx-auto max-w-6xl px-4 pt-16 pb-10 md:pt-20">
+      <div class="grid gap-10 md:grid-cols-2 md:items-center">
+
+        <div>
+          <p class="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 text-xs text-[color:var(--navy)]/70 ring-1 ring-black/5">
+            Built for depots • warehouses • operations teams
+          </p>
+
+          <h1 class="mt-5 text-4xl font-bold leading-tight tracking-tight md:text-5xl">
+            A safety audit system your team will actually use.
+          </h1>
+
+          <p class="mt-4 text-base leading-relaxed text-[color:var(--navy)]/70">
+            Depot Safety Audit turns your proven Excel checklist into a clean digital workflow.
+            Run inspections faster, score consistently, and keep every audit searchable for compliance and accountability.
+          </p>
+
+          <div class="mt-7 flex flex-col gap-3 sm:flex-row">
+            <a href="REPLIT_LOGIN_URL_HERE" class="laser-btn">
+              Start Your First Audit
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5 12h12m0 0-5-5m5 5-5 5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+
+            <a href="#preview"
+               class="inline-flex items-center justify-center rounded-xl bg-white px-5 py-3 text-sm font-semibold text-[var(--navy)] ring-1 ring-black/5 hover:bg-white/80">
+              See the product
+            </a>
+          </div>
+
+          <div class="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-3">
+            <div class="rounded-2xl bg-white p-4 ring-1 ring-black/5">
+              <p class="text-xs text-[color:var(--navy)]/60">Consistency</p>
+              <p class="mt-1 text-sm font-semibold">Standard 1–5 scoring</p>
+            </div>
+            <div class="rounded-2xl bg-white p-4 ring-1 ring-black/5">
+              <p class="text-xs text-[color:var(--navy)]/60">Visibility</p>
+              <p class="mt-1 text-sm font-semibold">Dashboard overview</p>
+            </div>
+            <div class="rounded-2xl bg-white p-4 ring-1 ring-black/5">
+              <p class="text-xs text-[color:var(--navy)]/60">Traceability</p>
+              <p class="mt-1 text-sm font-semibold">Audit history + search</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Card -->
+        <div class="rounded-3xl bg-white p-6 ring-1 ring-black/5">
+          <h3 class="text-lg font-semibold">What you get on day one</h3>
+          <p class="mt-2 text-sm text-[color:var(--navy)]/70">
+            A simple workflow that replaces spreadsheets and makes safety audits easy to repeat across sites.
+          </p>
+
+          <div class="mt-6 grid gap-3">
+            <div class="rounded-2xl bg-[var(--bg)] p-4 ring-1 ring-black/5">
+              <p class="text-sm font-semibold">Faster inspections</p>
+              <p class="mt-1 text-xs text-[color:var(--navy)]/60">Start, complete, and submit in minutes.</p>
+            </div>
+            <div class="rounded-2xl bg-[var(--bg)] p-4 ring-1 ring-black/5">
+              <p class="text-sm font-semibold">Clear scoring</p>
+              <p class="mt-1 text-xs text-[color:var(--navy)]/60">Same rating standard every time.</p>
+            </div>
+            <div class="rounded-2xl bg-[var(--bg)] p-4 ring-1 ring-black/5">
+              <p class="text-sm font-semibold">Records you can trust</p>
+              <p class="mt-1 text-xs text-[color:var(--navy)]/60">Searchable history for compliance and reviews.</p>
+            </div>
+
+            <a href="REPLIT_LOGIN_URL_HERE" class="laser-btn w-full">
+              Start Your First Audit
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5 12h12m0 0-5-5m5 5-5 5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+
+            <p class="text-xs text-[color:var(--navy)]/55">
+              Tip: Works best on mobile during walk-through inspections.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Product -->
+  <section id="product">
+    <div class="mx-auto max-w-6xl px-4 py-14">
+      <div class="grid gap-10 md:grid-cols-2">
+        <div>
+          <h2 class="text-3xl font-bold tracking-tight">Stop chasing spreadsheets.</h2>
+          <p class="mt-3 text-[color:var(--navy)]/70">
+            Safety audits fail when they’re hard to do, easy to forget, or impossible to track later.
+            This app makes inspections repeatable and keeps the record in one place.
+          </p>
+
+          <ul class="mt-6 space-y-3 text-sm text-[color:var(--navy)]/70">
+            <li class="flex gap-3"><span class="mt-2 h-2 w-2 rounded-full bg-[var(--blue)]"></span>Less admin work for auditors</li>
+            <li class="flex gap-3"><span class="mt-2 h-2 w-2 rounded-full bg-[var(--blue)]"></span>Consistent scoring across teams</li>
+            <li class="flex gap-3"><span class="mt-2 h-2 w-2 rounded-full bg-[var(--blue)]"></span>Audit history is always available</li>
+            <li class="flex gap-3"><span class="mt-2 h-2 w-2 rounded-full bg-[var(--blue)]"></span>Managers get fast visibility</li>
+          </ul>
+        </div>
+
+        <div class="rounded-3xl bg-white p-6 ring-1 ring-black/5">
+          <h3 class="text-lg font-semibold">Designed for action</h3>
+          <p class="mt-2 text-sm text-[color:var(--navy)]/70">
+            The workflow is structured to help auditors move quickly and help managers take the next step.
+          </p>
+
+          <div class="mt-6 grid gap-4 sm:grid-cols-2">
+            <div class="rounded-2xl bg-[var(--bg)] p-4 ring-1 ring-black/5">
+              <p class="text-sm font-semibold">New Audit</p>
+              <p class="mt-1 text-xs text-[color:var(--navy)]/60">Start inspections instantly.</p>
+            </div>
+            <div class="rounded-2xl bg-[var(--bg)] p-4 ring-1 ring-black/5">
+              <p class="text-sm font-semibold">Submit Audit</p>
+              <p class="mt-1 text-xs text-[color:var(--navy)]/60">Store results automatically.</p>
+            </div>
+            <div class="rounded-2xl bg-[var(--bg)] p-4 ring-1 ring-black/5">
+              <p class="text-sm font-semibold">Audit History</p>
+              <p class="mt-1 text-xs text-[color:var(--navy)]/60">Find past audits in seconds.</p>
+            </div>
+            <div class="rounded-2xl bg-[var(--bg)] p-4 ring-1 ring-black/5">
+              <p class="text-sm font-semibold">Safety Score</p>
+              <p class="mt-1 text-xs text-[color:var(--navy)]/60">Track improvement over time.</p>
+            </div>
+          </div>
+
+          <a href="REPLIT_LOGIN_URL_HERE"
+             class="mt-6 inline-flex w-full items-center justify-center rounded-xl bg-[var(--blue)] px-4 py-3 text-sm font-semibold text-white hover:opacity-90">
+            Go to App Login
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What it covers -->
+  <section id="coverage" class="bg-white/70">
+    <div class="mx-auto max-w-6xl px-4 py-14">
+      <h2 class="text-3xl font-bold tracking-tight">What the audit covers</h2>
+      <p class="mt-3 max-w-2xl text-[color:var(--navy)]/70">
+        A complete safety framework based on the original Excel checklist, now structured into a clear workflow.
+      </p>
+
+      <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="rounded-2xl bg-white p-5 ring-1 ring-black/5"><p class="text-sm font-semibold">Building integrity</p><p class="mt-1 text-xs text-[color:var(--navy)]/60">Site condition checks.</p></div>
+        <div class="rounded-2xl bg-white p-5 ring-1 ring-black/5"><p class="text-sm font-semibold">Lighting & signage</p><p class="mt-1 text-xs text-[color:var(--navy)]/60">Visibility and guidance.</p></div>
+        <div class="rounded-2xl bg-white p-5 ring-1 ring-black/5"><p class="text-sm font-semibold">Access & security</p><p class="mt-1 text-xs text-[color:var(--navy)]/60">Keys, locks, alarms, patrols.</p></div>
+        <div class="rounded-2xl bg-white p-5 ring-1 ring-black/5"><p class="text-sm font-semibold">Fire safety</p><p class="mt-1 text-xs text-[color:var(--navy)]/60">Extinguishers, hydrants, hose reels.</p></div>
+
+        <div class="rounded-2xl bg-white p-5 ring-1 ring-black/5"><p class="text-sm font-semibold">Emergency readiness</p><p class="mt-1 text-xs text-[color:var(--navy)]/60">Exits and response access.</p></div>
+        <div class="rounded-2xl bg-white p-5 ring-1 ring-black/5"><p class="text-sm font-semibold">Perimeter</p><p class="mt-1 text-xs text-[color:var(--navy)]/60">Entry points and boundaries.</p></div>
+        <div class="rounded-2xl bg-white p-5 ring-1 ring-black/5"><p class="text-sm font-semibold">Equipment checks</p><p class="mt-1 text-xs text-[color:var(--navy)]/60">Critical systems status.</p></div>
+        <div class="rounded-2xl bg-white p-5 ring-1 ring-black/5"><p class="text-sm font-semibold">Final score</p><p class="mt-1 text-xs text-[color:var(--navy)]/60">Clear summary outcome.</p></div>
+      </div>
+
+      <div class="mt-10 rounded-3xl bg-[var(--navy)] p-8 text-white">
+        <div class="flex flex-col items-start justify-between gap-5 md:flex-row md:items-center">
+          <div>
+            <h3 class="text-2xl font-bold">Make audits consistent across every site.</h3>
+            <p class="mt-2 text-white/80">Start your first inspection now and build a repeatable safety standard.</p>
+          </div>
+          <a href="REPLIT_LOGIN_URL_HERE" class="laser-btn">
+            Start Your First Audit
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 12h12m0 0-5-5m5 5-5 5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Preview / Mockups -->
+<section id="preview">
+  <div class="mx-auto max-w-6xl px-4 py-14">
+    <h2 class="text-3xl font-bold tracking-tight">Preview the app</h2>
+    <p class="mt-3 max-w-2xl text-[color:var(--navy)]/70">
+      A quick look at the workflow. Built for clarity, speed, and real inspections on site.
+    </p>
+
+    <div class="mt-10 grid gap-6 md:grid-cols-2">
+      <div class="rounded-3xl bg-white p-6 ring-1 ring-black/5">
+        <p class="text-sm font-semibold">Login</p>
+        <p class="mt-1 text-xs text-[color:var(--navy)]/60">
+          Secure sign-in for auditors and managers.
+        </p>
+        <img src="assets/screens/login.png" alt="Login screen"
+             class="mt-4 w-full rounded-2xl ring-1 ring-black/5 mockup-shadow" />
+      </div>
+
+      <div class="rounded-3xl bg-white p-6 ring-1 ring-black/5">
+        <p class="text-sm font-semibold">Safety Dashboard</p>
+        <p class="mt-1 text-xs text-[color:var(--navy)]/60">
+          See average score, latest inspection, and start a new audit instantly.
+        </p>
+        <img src="assets/screens/dashboard.png" alt="Safety Dashboard"
+             class="mt-4 w-full rounded-2xl ring-1 ring-black/5 mockup-shadow" />
+      </div>
+
+      <div class="rounded-3xl bg-white p-6 ring-1 ring-black/5">
+        <p class="text-sm font-semibold">Start a New Audit</p>
+        <p class="mt-1 text-xs text-[color:var(--navy)]/60">
+          Enter auditor and site details, then begin the inspection.
+        </p>
+        <img src="assets/screens/new-audit.png" alt="Start new audit"
+             class="mt-4 w-full rounded-2xl ring-1 ring-black/5 mockup-shadow" />
+      </div>
+
+      <div class="rounded-3xl bg-white p-6 ring-1 ring-black/5">
+        <p class="text-sm font-semibold">Audit History</p>
+        <p class="mt-1 text-xs text-[color:var(--navy)]/60">
+          Search and view past inspections by auditor, role, or date.
+        </p>
+        <img src="assets/screens/audit-history.png" alt="Audit history"
+             class="mt-4 w-full rounded-2xl ring-1 ring-black/5 mockup-shadow phone-mock" />
+      </div>
+    </div>
+
+    <div class="mt-12 flex justify-center">
+      <a href="REPLIT_LOGIN_URL_HERE" class="laser-btn">
+        Start Your First Audit
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M5 12h12m0 0-5-5m5 5-5 5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+  <!-- FAQ -->
+  <section id="faq" class="bg-white/70">
+    <div class="mx-auto max-w-6xl px-4 py-14">
+      <h2 class="text-3xl font-bold tracking-tight">FAQ</h2>
+
+      <div class="mt-8 grid gap-4 md:grid-cols-2">
+        <div class="rounded-3xl bg-white p-6 ring-1 ring-black/5">
+          <p class="text-sm font-semibold">Is this mobile-friendly?</p>
+          <p class="mt-2 text-sm text-[color:var(--navy)]/70">Yes. It’s designed for on-site audits using a phone or tablet.</p>
+        </div>
+        <div class="rounded-3xl bg-white p-6 ring-1 ring-black/5">
+          <p class="text-sm font-semibold">Does it match the Excel framework?</p>
+          <p class="mt-2 text-sm text-[color:var(--navy)]/70">Yes. The app mirrors the original categories and scoring logic.</p>
+        </div>
+        <div class="rounded-3xl bg-white p-6 ring-1 ring-black/5">
+          <p class="text-sm font-semibold">Can we track past audits?</p>
+          <p class="mt-2 text-sm text-[color:var(--navy)]/70">Yes. Audit history is stored and searchable for accountability and compliance.</p>
+        </div>
+        <div class="rounded-3xl bg-white p-6 ring-1 ring-black/5">
+          <p class="text-sm font-semibold">How do we start?</p>
+          <p class="mt-2 text-sm text-[color:var(--navy)]/70">Click “Start Your First Audit” and sign in. You can run an audit immediately.</p>
+        </div>
+      </div>
+
+      <div class="mt-10 flex justify-center">
+        <a href="REPLIT_LOGIN_URL_HERE" class="laser-btn">
+          Start Your First Audit
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 12h12m0 0-5-5m5 5-5 5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-[var(--navy)] text-white/85">
+    <div class="mx-auto max-w-6xl px-4 py-10">
+      <div class="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+        <div class="flex items-center gap-3">
+          <img src="assets/logistics-toolbox-logo.png" alt="Logistics Toolbox" class="h-9 w-auto" />
+          <div>
+            <p class="text-sm font-semibold text-white">Depot Safety Audit</p>
+            <p class="text-xs text-white/70">A Logistics Toolbox system</p>
+          </div>
+        </div>
+
+        <a href="REPLIT_LOGIN_URL_HERE" class="laser-btn">
+          Start Your First Audit
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 12h12m0 0-5-5m5 5-5 5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+
+      <div class="mt-8 border-t border-white/10 pt-6 text-xs text-white/60">
+        © <span id="y"></span> Logistics Toolbox. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("y").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
